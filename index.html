@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mercado Cerca | Compradores Cotidianos</title>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/segmento1.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <a href="index.html" class="brand-link" aria-label="Mercado Cerca - Inicio">
+          <span class="brand-icon" aria-hidden="true">
+            <img src="assets/icons/logo-mercado-cerca.svg" alt="" width="28" height="28">
+          </span>
+          <span class="brand-text">
+            <strong>Mercado Cerca</strong>
+            <small>40+ años · 180+ puestos municipales</small>
+          </span>
+        </a>
+      </div>
+
+      <button type="button" id="nav-toggle-btn" class="nav-toggle-btn" aria-controls="main-nav" aria-expanded="true">
+        Menú de perfiles
+      </button>
+
+      <nav id="main-nav" class="main-nav" aria-label="Navegación principal por perfil">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link" aria-current="page">Compradores cotidianos</a></li>
+          <li><a href="segmento2.html" class="nav-link">Emprendedores</a></li>
+          <li><a href="segmento3.html" class="nav-link">Adultos mayores</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container main-content">
+    <section class="page-banner" aria-labelledby="page-title">
+      <div class="page-banner-text">
+        <span class="pill-badge">Compras del hogar · Precios transparentes</span>
+        <h1 id="page-title">Arma tu pedido del mercado sin confusiones</h1>
+        <p>Busca productos por cualquiera de sus nombres locales, aprovecha mejores precios de temporada y organiza tus comidas con apoyo opcional de IA.</p>
+      </div>
+      <div class="banner-quick-links">
+        <a href="#seccion-asistente-ia" class="btn btn-secondary">Planificar platos con IA</a>
+        <a href="#seccion-pago-boleta" class="btn btn-accent">Ir a pagar pedido</a>
+      </div>
+    </section>
+
+    <section id="seccion-buscador" class="card-section" aria-labelledby="heading-buscador">
+      <div class="section-header">
+        <h2 id="heading-buscador">1. Buscador inteligente y productos de temporada</h2>
+        <p class="section-subtitle">Reconocemos distintos nombres según el puesto (ej. palta o aguacate, choclo o maíz).</p>
+      </div>
+
+      <form id="search-filter-form" class="search-grid" role="search" aria-label="Filtrar catálogo del mercado">
+        <div class="form-group">
+          <label for="search-input">Buscar producto o nombre local</label>
+          <div class="input-with-action">
+            <input type="search" id="search-input" name="q" placeholder="Ej. aguacate, maíz, mirasol, papa criolla..." autocomplete="off">
+            <button type="button" id="clear-search-btn" class="btn btn-outline btn-sm" aria-label="Limpiar búsqueda">Limpiar</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="season-filter">Disponibilidad por temporada</label>
+          <select id="season-filter" name="temporada">
+            <option value="all">Todos los productos</option>
+            <option value="season">Solo productos de temporada (mejor precio)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="category-filter">Categoría de puesto</label>
+          <select id="category-filter" name="categoria">
+            <option value="all">Todas las categorías</option>
+            <option value="Verduras y Hortalizas">Verduras y Hortalizas</option>
+            <option value="Frutas">Frutas</option>
+            <option value="Tubérculos y Granos">Tubérculos y Granos</option>
+            <option value="Carnes y Pescados">Carnes y Pescados</option>
+            <option value="Abarrotes y Condimentos">Abarrotes y Condimentos</option>
+          </select>
+        </div>
+      </form>
+
+      <div class="synonym-chips" aria-label="Búsquedas frecuentes con nombres alternativos">
+        <span class="chips-label">Prueba nombres locales:</span>
+        <button type="button" class="chip-btn" data-query="aguacate">Aguacate / Palta</button>
+        <button type="button" class="chip-btn" data-query="maíz">Maíz / Choclo</button>
+        <button type="button" class="chip-btn" data-query="mirasol">Mirasol / Ají amarillo</button>
+        <button type="button" class="chip-btn" data-query="papa criolla">Papa criolla / Amarilla</button>
+        <button type="button" class="chip-btn" data-query="batata">Batata / Camote</button>
+      </div>
+
+      <div id="search-feedback" class="feedback-bar" role="status" aria-live="polite">
+        Mostrando los 12 productos disponibles en puestos verificados.
+      </div>
+    </section>
+
+    <section id="seccion-catalogo-pedido" class="catalog-order-wrapper" aria-labelledby="heading-catalogo">
+      <div class="catalog-column">
+        <div class="section-header">
+          <h2 id="heading-catalogo">2. Catálogo de puestos y armador de pedidos</h2>
+          <p class="section-subtitle">Selecciona cantidades por puesto; el total se actualiza al instante.</p>
+        </div>
+        <div id="catalog-grid" class="product-grid" aria-live="polite"></div>
+      </div>
+
+      <aside class="order-builder-column" aria-labelledby="heading-armador">
+        <div class="order-builder-card">
+          <div class="order-builder-header">
+            <h2 id="heading-armador">Tu pedido actual</h2>
+            <span id="cart-count-badge" class="count-badge">0 unidades</span>
+          </div>
+
+          <div id="cart-empty-state" class="empty-cart-box">
+            <p>Aún no has agregado productos.</p>
+            <p class="muted-text">Usa los botones <strong>+</strong> del catálogo o pide sugerencias al Asistente Cerca IA.</p>
+          </div>
+
+          <ul id="cart-items-list" class="cart-items-list" aria-label="Productos en tu pedido"></ul>
+
+          <div class="order-summary-box" aria-live="polite">
+            <div class="summary-row">
+              <span>Productos de temporada incluidos:</span>
+              <strong id="seasonal-items-count">0</strong>
+            </div>
+            <div class="summary-row">
+              <span>Ahorro estimado de temporada:</span>
+              <strong id="seasonal-savings" class="savings-text">S/ 0.00</strong>
+            </div>
+            <div class="summary-row total-row">
+              <span>Costo total estimado:</span>
+              <strong id="cart-total">S/ 0.00</strong>
+            </div>
+          </div>
+
+          <div class="order-builder-actions">
+            <a href="#seccion-pago-boleta" id="go-to-checkout-btn" class="btn btn-accent btn-block">Revisar y confirmar pago</a>
+            <button type="button" id="clear-cart-btn" class="btn btn-outline btn-block" disabled>Vaciar pedido</button>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="seccion-asistente-ia" class="card-section" aria-labelledby="heading-ia">
+      <div class="section-header ai-header">
+        <div>
+          <span class="ai-label-badge">Sugerido por IA (Simulación)</span>
+          <h2 id="heading-ia">3. Asistente Cerca IA: Planificador de platos y guía</h2>
+          <p class="section-subtitle">Indica tu presupuesto, comensales y preferencia. Tú decides qué agregar, editar o descartar.</p>
+        </div>
+        <div class="ai-header-controls">
+          <button type="button" id="ai-undo-btn" class="btn btn-outline btn-sm" disabled>Deshacer último agregado</button>
+          <button type="button" id="ai-restore-btn" class="btn btn-outline btn-sm" hidden>Restaurar sugerencias descartadas</button>
+        </div>
+      </div>
+
+      <div class="ai-layout">
+        <div class="ai-controls-panel">
+          <form id="ai-planner-form" class="ai-form">
+            <div class="ai-form-row">
+              <div class="form-group">
+                <label for="ai-budget">Presupuesto (S/)</label>
+                <input type="number" id="ai-budget" name="presupuesto" min="8" max="500" step="1" value="30" required>
+              </div>
+              <div class="form-group">
+                <label for="ai-people">Número de personas</label>
+                <input type="number" id="ai-people" name="personas" min="1" max="15" step="1" value="4" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="ai-preference">Preferencia de comida</label>
+              <select id="ai-preference" name="preferencia">
+                <option value="criollo">Tradicional criollo de temporada</option>
+                <option value="saludable">Ligero y fresco (ensaladas / pescados)</option>
+                <option value="economico">Económico y rendidor</option>
+                <option value="vegetariano">Sin carnes (vegetariano)</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn btn-secondary btn-block">Sugerir opciones de platos</button>
+          </form>
+
+          <div class="ai-guide-box">
+            <h3>Guía rápida del sistema</h3>
+            <div class="quick-help-buttons" aria-label="Preguntas frecuentes para el asistente">
+              <button type="button" class="chip-btn ai-help-btn">¿Cómo busco por otro nombre?</button>
+              <button type="button" class="chip-btn ai-help-btn">¿Por qué conviene temporada?</button>
+              <button type="button" class="chip-btn ai-help-btn">¿Cómo pago y recojo?</button>
+            </div>
+
+            <div id="ai-chat-log" class="ai-chat-log" role="log" aria-live="polite" aria-label="Mensajes del Asistente Cerca IA">
+              <div class="chat-msg chat-msg-ai">
+                <span class="ai-tag">Sugerido por IA (Simulación)</span>
+                <p>Hola. Puedo sugerirte platos según tu presupuesto y productos de temporada, o guiarte paso a paso en Mercado Cerca.</p>
+              </div>
+            </div>
+
+            <form id="ai-chat-form" class="ai-chat-form">
+              <label for="ai-chat-input" class="sr-only">Escribe una pregunta sobre platos o uso del sistema</label>
+              <input type="text" id="ai-chat-input" placeholder="Ej. Almuerzo para 4 con S/ 25 o ¿cómo funciona la boleta?" autocomplete="off">
+              <button type="submit" class="btn btn-secondary">Consultar</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="ai-results-panel">
+          <div class="ai-results-header">
+            <h3>Opciones de platos recomendadas</h3>
+            <span id="ai-context-summary" class="muted-text">Para 4 personas · Presupuesto S/ 30.00</span>
+          </div>
+          <div id="ai-action-feedback" class="feedback-bar" role="status" aria-live="polite" hidden></div>
+          <div id="ai-suggestions-list" class="ai-suggestions-grid" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="seccion-estado-pedido" class="card-section" aria-labelledby="heading-estado">
+      <div class="section-header status-section-header">
+        <div>
+          <h2 id="heading-estado">4. Estado de tu pedido en el mercado</h2>
+          <p class="section-subtitle">Visibilidad en tiempo real desde que envías tu lista hasta el recojo o entrega.</p>
+        </div>
+        <button type="button" id="advance-status-btn" class="btn btn-outline btn-sm" disabled>Simular avance en puestos</button>
+      </div>
+
+      <ol id="order-stepper" class="order-stepper" aria-label="Etapas del pedido">
+        <li class="step-item is-active" data-step="0" aria-current="step">
+          <span class="step-number" aria-hidden="true">1</span>
+          <div class="step-content">
+            <strong>Armando pedido</strong>
+            <span>Selecciona productos y confirma el pago</span>
+          </div>
+        </li>
+        <li class="step-item" data-step="1">
+          <span class="step-number" aria-hidden="true">2</span>
+          <div class="step-content">
+            <strong>Pedido recibido</strong>
+            <span>Orden asignada a los puestos del mercado</span>
+          </div>
+        </li>
+        <li class="step-item" data-step="2">
+          <span class="step-number" aria-hidden="true">3</span>
+          <div class="step-content">
+            <strong>En preparación en puestos</strong>
+            <span>Pesaje y empaque fresco por comerciante</span>
+          </div>
+        </li>
+        <li class="step-item" data-step="3">
+          <span class="step-number" aria-hidden="true">4</span>
+          <div class="step-content">
+            <strong>Listo para recojo / entrega</strong>
+            <span>Disponible en módulo central o reparto</span>
+          </div>
+        </li>
+      </ol>
+
+      <div id="order-status-live" class="status-banner" role="status" aria-live="polite">
+        <strong>Estado actual: Armando pedido. Agrega tus productos y confirma el pago para enviarlo a los puestos.</strong>
+      </div>
+    </section>
+
+    <section id="seccion-pago-boleta" class="card-section" aria-labelledby="heading-pago">
+      <div class="section-header">
+        <h2 id="heading-pago">5. Confirmación de pago y boleta electrónica</h2>
+        <p class="section-subtitle">Verifica tus datos y genera tu comprobante digital al instante (proceso simulado).</p>
+      </div>
+
+      <div class="checkout-layout">
+        <form id="checkout-form" class="checkout-form" novalidate>
+          <div class="form-group">
+            <label for="customer-name">Nombre completo del comprador</label>
+            <input type="text" id="customer-name" name="nombre" placeholder="Ej. María Elena Quispe" required>
+          </div>
+
+          <div class="checkout-row">
+            <div class="form-group">
+              <label for="delivery-mode">Modalidad de entrega</label>
+              <select id="delivery-mode" name="entrega">
+                <option value="Recojo en Mercado (Puerta Principal - Módulo Cerca)">Recojo en Mercado (Puerta Principal - Módulo Cerca)</option>
+                <option value="Entrega a domicilio distrital (Sin recargo)">Entrega a domicilio distrital (Sin recargo)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="payment-method">Medio de pago</label>
+              <select id="payment-method" name="pago">
+                <option value="Billetera digital (Yape / Plin)">Billetera digital (Yape / Plin)</option>
+                <option value="Tarjeta de débito o crédito">Tarjeta de débito o crédito</option>
+                <option value="Pago contra entrega en efectivo">Pago contra entrega en efectivo</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="checkout-total-strip">
+            <span>Total a confirmar:</span>
+            <strong id="checkout-total-display">S/ 0.00</strong>
+          </div>
+
+          <div id="checkout-error" class="error-banner" role="alert" hidden></div>
+
+          <button type="submit" id="confirm-payment-btn" class="btn btn-accent btn-lg btn-block">
+            Confirmar pago y emitir boleta electrónica
+          </button>
+        </form>
+
+        <div id="receipt-container" class="receipt-card" aria-live="polite" hidden>
+          <div class="receipt-badge">BOLETA ELECTRÓNICA · PAGO CONFIRMADO (SIMULACIÓN)</div>
+          <div class="receipt-head">
+            <div>
+              <h3>Mercado Cerca Municipal</h3>
+              <p>Asociación de Comerciantes · 180 Puestos</p>
+            </div>
+            <div class="receipt-meta">
+              <p><strong>N.° Orden:</strong> <span id="receipt-order-id">MC-0000</span></p>
+              <p><strong>Fecha:</strong> <span id="receipt-date">--/--/----</span></p>
+            </div>
+          </div>
+
+          <div class="receipt-customer-info">
+            <p><strong>Cliente:</strong> <span id="receipt-customer">-</span></p>
+            <p><strong>Modalidad:</strong> <span id="receipt-delivery">-</span></p>
+            <p><strong>Medio de pago:</strong> <span id="receipt-payment">-</span></p>
+          </div>
+
+          <div class="table-responsive">
+            <table class="receipt-table">
+              <thead>
+                <tr>
+                  <th scope="col">Producto</th>
+                  <th scope="col">Puesto</th>
+                  <th scope="col">Cant.</th>
+                  <th scope="col">P. Unit.</th>
+                  <th scope="col">Subtotal</th>
+                </tr>
+              </thead>
+              <tbody id="receipt-items-body"></tbody>
+            </table>
+          </div>
+
+          <div class="receipt-footer-total">
+            <span>Total Pagado:</span>
+            <strong id="receipt-total">S/ 0.00</strong>
+          </div>
+
+          <p class="receipt-note">* Comprobante simulado con fines demostrativos de interacción.</p>
+
+          <div class="receipt-actions">
+            <button type="button" id="print-receipt-btn" class="btn btn-secondary">Imprimir / Guardar PDF</button>
+            <button type="button" id="download-receipt-btn" class="btn btn-outline">Descargar boleta (.txt)</button>
+            <button type="button" id="new-order-btn" class="btn btn-accent">Iniciar nuevo pedido</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Mercado Cerca</strong> — Plataforma digital del mercado municipal (40+ años de tradición).</p>
+      <p class="footer-note">Prototipo accesible WCAG 2.1 AA. Las sugerencias de IA y pagos son simulaciones locales.</p>
+    </div>
+  </footer>
+
+  <script src="js/global.js"></script>
+  <script src="js/segmento1.js"></script>
+</body>
+</html>

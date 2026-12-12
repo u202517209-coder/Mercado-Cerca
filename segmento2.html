@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mercado Cerca | Emprendedores y Restaurantes</title>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/segmento2.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <a href="index.html" class="brand-link" aria-label="Mercado Cerca - Inicio">
+          <span class="brand-icon" aria-hidden="true">
+            <img src="assets/icons/logo-mercado-cerca.svg" alt="" width="28" height="28">
+          </span>
+          <span class="brand-text">
+            <strong>Mercado Cerca</strong>
+            <small>40+ años · 180+ puestos municipales</small>
+          </span>
+        </a>
+      </div>
+
+      <button type="button" id="nav-toggle-btn" class="nav-toggle-btn" aria-controls="main-nav" aria-expanded="true">
+        Menú de perfiles
+      </button>
+
+      <nav id="main-nav" class="main-nav" aria-label="Navegación principal por perfil">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Compradores cotidianos</a></li>
+          <li><a href="segmento2.html" class="nav-link" aria-current="page">Emprendedores</a></li>
+          <li><a href="segmento3.html" class="nav-link">Adultos mayores</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container main-content">
+    <section class="page-banner" aria-labelledby="emp-page-title">
+      <div class="page-banner-text">
+        <span class="pill-badge">Abastecimiento B2B · Negocios y Restaurantes</span>
+        <h1 id="emp-page-title">Gestiona tus insumos mayoristas con stock real y control de costos</h1>
+        <p>Reordena tu lista preseleccionada en un clic, costea los platos de tu carta según disponibilidad en puestos y simula escenarios de ganancia o pérdida antes de comprar.</p>
+      </div>
+      <div class="banner-quick-links">
+        <a href="#seccion-asistente-negocio" class="btn btn-secondary">Simular ganancias con IA</a>
+        <a href="#seccion-pago-empresa" class="btn btn-accent">Confirmar pedido y boleta</a>
+      </div>
+    </section>
+
+    <section id="seccion-preseleccionados" class="card-section" aria-labelledby="heading-preseleccionados">
+      <div class="section-header emp-section-top">
+        <div>
+          <h2 id="heading-preseleccionados">1. Productos preseleccionados del negocio (Reorden rápido)</h2>
+          <p class="section-subtitle">Insumos habituales de tu cocina con stock actualizado en puestos mayoristas.</p>
+        </div>
+        <div class="emp-quick-toolbar">
+          <button type="button" id="emp-load-base-btn" class="btn btn-secondary">Cargar lista base al pedido (1 clic)</button>
+          <div class="form-group emp-inline-filter">
+            <label for="emp-stock-filter" class="sr-only">Filtrar insumos por disponibilidad de stock</label>
+            <select id="emp-stock-filter" name="stockFilter">
+              <option value="all">Todos los estados de stock</option>
+              <option value="available">Solo disponibles (En stock / Limitado)</option>
+              <option value="low">Solo stock limitado</option>
+              <option value="out">Ver agotados</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div id="emp-stock-alert" class="feedback-bar" role="status" aria-live="polite">
+        Mostrando 8 insumos preseleccionados para tu negocio.
+      </div>
+
+      <div id="emp-preselected-grid" class="product-grid emp-mt-1" aria-live="polite"></div>
+    </section>
+
+    <section id="seccion-costeo-platos" class="card-section" aria-labelledby="heading-costeo">
+      <div class="section-header">
+        <h2 id="heading-costeo">2. Combinación de platos, stock de insumos y calculadora de costos</h2>
+        <p class="section-subtitle">Selecciona cuántos platos de tu carta prepararás hoy para calcular el costo unitario, el costo total del lote y verificar stock.</p>
+      </div>
+
+      <div class="emp-dishes-layout">
+        <div class="emp-dishes-selector">
+          <h3>Platos de tu carta</h3>
+          <div id="emp-dishes-list" class="emp-dish-grid"></div>
+        </div>
+
+        <div class="emp-cost-summary-panel" aria-live="polite">
+          <h3>Análisis del lote combinado</h3>
+          <div class="emp-kpi-grid">
+            <div class="emp-kpi-box">
+              <span class="emp-kpi-label">Platos totales</span>
+              <strong id="emp-total-portions">0</strong>
+            </div>
+            <div class="emp-kpi-box">
+              <span class="emp-kpi-label">Costo unitario prom.</span>
+              <strong id="emp-unit-dish-cost">S/ 0.00</strong>
+            </div>
+            <div class="emp-kpi-box">
+              <span class="emp-kpi-label">Costo total del lote</span>
+              <strong id="emp-batch-cost">S/ 0.00</strong>
+            </div>
+          </div>
+
+          <div id="emp-dish-stock-status" class="feedback-bar" role="status">
+            Indica la cantidad de porciones en al menos un plato para evaluar el stock requerido.
+          </div>
+
+          <div class="table-responsive emp-mt-1">
+            <table class="receipt-table">
+              <thead>
+                <tr>
+                  <th scope="col">Insumo requerido</th>
+                  <th scope="col">Necesitas</th>
+                  <th scope="col">En tu pedido</th>
+                  <th scope="col">Stock mercado</th>
+                </tr>
+              </thead>
+              <tbody id="emp-required-ingredients-body">
+                <tr><td colspan="4" class="muted-text">Sin platos seleccionados todavía.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="emp-dish-actions">
+            <button type="button" id="emp-add-missing-btn" class="btn btn-secondary btn-block" disabled>
+              Agregar ingredientes faltantes al pedido
+            </button>
+            <button type="button" id="emp-reset-dishes-btn" class="btn btn-outline btn-sm btn-block">
+              Reiniciar combinación de platos
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="seccion-armador-mayorista" class="card-section" aria-labelledby="heading-armador-mayorista">
+      <div class="section-header emp-section-top">
+        <div>
+          <h2 id="heading-armador-mayorista">3. Armador de pedidos mayorista</h2>
+          <p class="section-subtitle">Validación automática de stock máximo disponible y desglose por puesto del mercado.</p>
+        </div>
+        <span id="emp-cart-badge" class="count-badge">0 bultos / unid.</span>
+      </div>
+
+      <div id="emp-cart-feedback" class="feedback-bar" role="status" aria-live="polite" hidden></div>
+
+      <div class="emp-wholesale-layout">
+        <div class="emp-cart-items-col">
+          <div id="emp-cart-empty" class="empty-cart-box">
+            <p><strong>Tu pedido mayorista está vacío.</strong></p>
+            <p class="muted-text">Carga tu lista base en la Sección 1, agrega insumos desde la calculadora de platos o aplica una sugerencia del Asistente Negocio IA.</p>
+          </div>
+
+          <div id="emp-cart-table-wrap" class="table-responsive" hidden>
+            <table class="receipt-table">
+              <thead>
+                <tr>
+                  <th scope="col">Insumo</th>
+                  <th scope="col">Puesto</th>
+                  <th scope="col">Cantidad (máx. stock)</th>
+                  <th scope="col">P. Mayorista</th>
+                  <th scope="col">Subtotal</th>
+                </tr>
+              </thead>
+              <tbody id="emp-cart-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <aside class="emp-stall-summary-col" aria-label="Resumen por puesto y costo total">
+          <div class="order-builder-card">
+            <h3>Subtotales por puesto</h3>
+            <ul id="emp-stall-breakdown" class="emp-stall-list">
+              <li class="muted-text">Aún no hay puestos asignados.</li>
+            </ul>
+
+            <div class="order-summary-box" aria-live="polite">
+              <div class="summary-row">
+                <span>Puestos involucrados:</span>
+                <strong id="emp-stalls-count">0</strong>
+              </div>
+              <div class="summary-row total-row">
+                <span>Costo total del pedido:</span>
+                <strong id="emp-order-total">S/ 0.00</strong>
+              </div>
+            </div>
+
+            <div class="order-builder-actions">
+              <a href="#seccion-pago-empresa" class="btn btn-accent btn-block">Ir a confirmar pago y copia al dueño</a>
+              <button type="button" id="emp-clear-cart-btn" class="btn btn-outline btn-block" disabled>Vaciar pedido mayorista</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="seccion-asistente-negocio" class="card-section" aria-labelledby="heading-emp-ia">
+      <div class="section-header ai-header">
+        <div>
+          <span class="ai-label-badge">Sugerido por IA (Simulación)</span>
+          <h2 id="heading-emp-ia">4. Asistente Negocio IA: Simulador de ganancias y pérdidas</h2>
+          <p class="section-subtitle">Evalúa opciones de compra según tu presupuesto, tipo de negocio y escenario de demanda antes de invertir.</p>
+        </div>
+        <div class="ai-header-controls">
+          <button type="button" id="emp-ai-undo-btn" class="btn btn-outline btn-sm" disabled>Deshacer último cambio</button>
+          <button type="button" id="emp-ai-restore-btn" class="btn btn-outline btn-sm" hidden>Restaurar sugerencias descartadas</button>
+        </div>
+      </div>
+
+      <div class="ai-layout">
+        <div class="ai-controls-panel">
+          <form id="emp-ai-form" class="ai-form">
+            <div class="ai-form-row">
+              <div class="form-group">
+                <label for="emp-ai-budget">Presupuesto de compra (S/)</label>
+                <input type="number" id="emp-ai-budget" name="budget" min="100" max="10000" step="10" value="450" required>
+              </div>
+              <div class="form-group">
+                <label for="emp-ai-margin">Margen objetivo (%)</label>
+                <input type="number" id="emp-ai-margin" name="margin" min="15" max="80" step="5" value="40" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="emp-ai-business">Tipo de negocio</label>
+              <select id="emp-ai-business" name="businessType">
+                <option value="menu">Restaurante / Menú ejecutivo</option>
+                <option value="cevicheria">Cevichería / Comida marina</option>
+                <option value="criollo">Restaurante criollo a la carta</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="emp-ai-scenario">Escenario de ventas proyectado</label>
+              <select id="emp-ai-scenario" name="scenario">
+                <option value="normal">Demanda normal (venta habitual 85%-95%)</option>
+                <option value="baja">Demanda baja (riesgo de merma y sobrecompra)</option>
+                <option value="alta">Demanda alta (fin de semana / quincena)</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn btn-secondary btn-block">Simular opciones de compra</button>
+          </form>
+
+          <div class="ai-guide-box">
+            <h3>Consultas rápidas de negocio</h3>
+            <div class="quick-help-buttons" aria-label="Consultas rápidas para el Asistente Negocio IA">
+              <button type="button" class="chip-btn emp-ai-quick-btn" data-prompt="¿Qué me conviene comprar hoy?">¿Qué me conviene comprar hoy?</button>
+              <button type="button" class="chip-btn emp-ai-quick-btn" data-prompt="Simular escenario de baja demanda">Simular escenario de baja demanda</button>
+              <button type="button" class="chip-btn emp-ai-quick-btn" data-prompt="Simular alta demanda de fin de semana">Simular alta demanda</button>
+            </div>
+
+            <div id="emp-ai-chat-log" class="ai-chat-log" role="log" aria-live="polite" aria-label="Conversación con Asistente Negocio IA">
+              <div class="chat-msg chat-msg-ai">
+                <span class="ai-tag">Sugerido por IA (Simulación)</span>
+                <p>Hola. Selecciona tu escenario de demanda o haz una consulta para comparar inversión, ganancia esperada y posible pérdida por merma.</p>
+              </div>
+            </div>
+
+            <form id="emp-ai-chat-form" class="ai-chat-form">
+              <label for="emp-ai-chat-input" class="sr-only">Escribe una consulta de compras o escenario para el negocio</label>
+              <input type="text" id="emp-ai-chat-input" placeholder="Ej. Presupuesto 600 en baja demanda o ¿qué compro hoy?" autocomplete="off">
+              <button type="submit" class="btn btn-secondary">Consultar</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="ai-results-panel">
+          <div class="ai-results-header">
+            <h3>Comparativa de opciones de compra</h3>
+            <span id="emp-ai-context" class="muted-text">Escenario: Demanda normal · Presupuesto S/ 450.00</span>
+          </div>
+          <div id="emp-ai-feedback" class="feedback-bar" role="status" aria-live="polite" hidden></div>
+          <div id="emp-ai-suggestions" class="ai-suggestions-grid" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="seccion-pago-empresa" class="card-section" aria-labelledby="heading-pago-empresa">
+      <div class="section-header">
+        <h2 id="heading-pago-empresa">5. Confirmación de pago y boleta electrónica con copia al dueño</h2>
+        <p class="section-subtitle">Emite tu comprobante comercial con respaldo automático al correo del propietario (proceso simulado).</p>
+      </div>
+
+      <div class="checkout-layout">
+        <form id="emp-checkout-form" class="checkout-form" novalidate>
+          <div class="checkout-row">
+            <div class="form-group">
+              <label for="emp-business-name">Razón social o nombre del negocio</label>
+              <input type="text" id="emp-business-name" name="businessName" placeholder="Ej. Restaurante Sabor Limeño S.A.C." required>
+            </div>
+            <div class="form-group">
+              <label for="emp-ruc">RUC del negocio (11 dígitos)</label>
+              <input type="text" id="emp-ruc" name="ruc" inputmode="numeric" maxlength="11" placeholder="Ej. 20601234567" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="emp-owner-email">Correo electrónico del dueño del negocio</label>
+            <input type="email" id="emp-owner-email" name="ownerEmail" placeholder="dueno@tunegocio.pe" required>
+          </div>
+
+          <div class="emp-checkbox-group">
+            <input type="checkbox" id="emp-send-copy" name="sendCopy" checked>
+            <label for="emp-send-copy">Enviar copia automática de la boleta electrónica al dueño del negocio</label>
+          </div>
+
+          <div class="checkout-row">
+            <div class="form-group">
+              <label for="emp-delivery-mode">Modalidad de despacho mayorista</label>
+              <select id="emp-delivery-mode" name="deliveryMode">
+                <option value="Recojo en muelle mayorista (05:30 - 09:00)">Recojo en muelle mayorista (05:30 - 09:00)</option>
+                <option value="Despacho en furgón al local del negocio">Despacho en furgón al local del negocio</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="emp-payment-method">Medio de pago</label>
+              <select id="emp-payment-method" name="paymentMethod">
+                <option value="Transferencia bancaria empresarial">Transferencia bancaria empresarial</option>
+                <option value="Billetera digital / QR comercial">Billetera digital / QR comercial</option>
+                <option value="Tarjeta corporativa">Tarjeta corporativa</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="checkout-total-strip">
+            <span>Total mayorista a confirmar:</span>
+            <strong id="emp-checkout-total">S/ 0.00</strong>
+          </div>
+
+          <div id="emp-checkout-error" class="error-banner" role="alert" hidden></div>
+
+          <button type="submit" id="emp-confirm-payment-btn" class="btn btn-accent btn-lg btn-block">
+            Confirmar pago y emitir boleta con copia al dueño
+          </button>
+        </form>
+
+        <div id="emp-receipt-container" class="receipt-card" aria-live="polite" hidden>
+          <div class="receipt-badge">BOLETA ELECTRÓNICA COMERCIAL · PAGO CONFIRMADO (SIMULACIÓN)</div>
+          <div id="emp-owner-copy-banner" class="emp-copy-confirmed" hidden>
+            Copia enviada al dueño del negocio: <strong id="emp-receipt-owner-email"></strong>
+          </div>
+
+          <div class="receipt-head">
+            <div>
+              <h3>Mercado Cerca Municipal</h3>
+              <p>Canal Mayorista · 180 Puestos Asociados</p>
+            </div>
+            <div class="receipt-meta">
+              <p><strong>N.° Orden:</strong> <span id="emp-receipt-order-id">MC-EMP-0000</span></p>
+              <p><strong>Fecha:</strong> <span id="emp-receipt-date">--/--/----</span></p>
+            </div>
+          </div>
+
+          <div class="receipt-customer-info">
+            <p><strong>Negocio:</strong> <span id="emp-receipt-business">-</span></p>
+            <p><strong>RUC:</strong> <span id="emp-receipt-ruc">-</span></p>
+            <p><strong>Despacho:</strong> <span id="emp-receipt-delivery">-</span></p>
+            <p><strong>Pago:</strong> <span id="emp-receipt-payment">-</span></p>
+          </div>
+
+          <div class="table-responsive">
+            <table class="receipt-table">
+              <thead>
+                <tr>
+                  <th scope="col">Insumo</th>
+                  <th scope="col">Puesto</th>
+                  <th scope="col">Cant.</th>
+                  <th scope="col">Subtotal</th>
+                </tr>
+              </thead>
+              <tbody id="emp-receipt-items-body"></tbody>
+            </table>
+          </div>
+
+          <div class="receipt-footer-total">
+            <span>Total Pagado:</span>
+            <strong id="emp-receipt-total">S/ 0.00</strong>
+          </div>
+
+          <p class="receipt-note">* Comprobante comercial simulado para fines demostrativos.</p>
+
+          <div class="receipt-actions">
+            <button type="button" id="emp-print-receipt-btn" class="btn btn-secondary">Imprimir / Guardar PDF</button>
+            <button type="button" id="emp-download-receipt-btn" class="btn btn-outline">Descargar boleta (.txt)</button>
+            <button type="button" id="emp-new-order-btn" class="btn btn-accent">Iniciar nuevo pedido</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Mercado Cerca</strong> — Plataforma digital del mercado municipal (40+ años de tradición).</p>
+      <p class="footer-note">Prototipo accesible WCAG 2.1 AA. Las simulaciones financieras de IA y envíos son locales.</p>
+    </div>
+  </footer>
+
+  <script src="js/global.js"></script>
+  <script src="js/segmento2.js"></script>
+</body>
+</html>

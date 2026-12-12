@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mercado Cerca | Adultos Mayores</title>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/segmento3.css">
+</head>
+<body class="am-page">
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <a href="index.html" class="brand-link" aria-label="Mercado Cerca - Inicio">
+          <span class="brand-icon" aria-hidden="true">
+            <img src="assets/icons/logo-mercado-cerca.svg" alt="" width="28" height="28">
+          </span>
+          <span class="brand-text">
+            <strong>Mercado Cerca</strong>
+            <small>40+ años · 180+ puestos municipales</small>
+          </span>
+        </a>
+      </div>
+
+      <button type="button" id="nav-toggle-btn" class="nav-toggle-btn" aria-controls="main-nav" aria-expanded="true">
+        Menú de perfiles
+      </button>
+
+      <nav id="main-nav" class="main-nav" aria-label="Navegación principal por perfil">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Compradores cotidianos</a></li>
+          <li><a href="segmento2.html" class="nav-link">Emprendedores</a></li>
+          <li><a href="segmento3.html" class="nav-link" aria-current="page">Adultos mayores</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container main-content">
+    <section class="page-banner" aria-labelledby="am-page-title">
+      <div class="page-banner-text">
+        <span class="pill-badge">Compra fácil y tranquila · Letra grande y voz</span>
+        <h1 id="am-page-title">Compra en el mercado paso a paso y sin apuros</h1>
+        <p>Aquí tiene botones grandes, instrucciones claras y un asistente que puede leerle en voz alta y ayudarle a elegir sus alimentos.</p>
+      </div>
+    </section>
+
+    <section id="seccion-accesibilidad" class="card-section" aria-labelledby="heading-a11y">
+      <div class="section-header">
+        <h2 id="heading-a11y">1. Ajuste la pantalla a su comodidad</h2>
+        <p class="section-subtitle">Puede agrandar las letras, activar colores más fuertes o elegir cómo escuchar al asistente.</p>
+      </div>
+
+      <div class="am-a11y-controls">
+        <div class="am-a11y-group" role="group" aria-labelledby="lbl-text-size">
+          <span id="lbl-text-size" class="am-control-label">Tamaño de letra:</span>
+          <div class="am-btn-row">
+            <button type="button" id="am-text-size-btn" class="btn btn-secondary am-btn-large" aria-pressed="false">
+              Aumentar tamaño de texto (Normal)
+            </button>
+          </div>
+        </div>
+
+        <div class="am-a11y-group" role="group" aria-labelledby="lbl-contrast">
+          <span id="lbl-contrast" class="am-control-label">Contraste visual:</span>
+          <div class="am-btn-row">
+            <button type="button" id="am-contrast-btn" class="btn btn-outline am-btn-large" aria-pressed="false">
+              Activar alto contraste
+            </button>
+          </div>
+        </div>
+
+        <div class="am-a11y-group">
+          <label for="am-output-mode" class="am-control-label">Modo de respuesta del asistente:</label>
+          <select id="am-output-mode" name="outputMode" class="am-select-large">
+            <option value="both" selected>Texto y voz (recomendado)</option>
+            <option value="text">Solo texto grande</option>
+            <option value="voice">Solo voz (lectura automática)</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="am-a11y-status" class="feedback-bar am-status-text" role="status" aria-live="polite">
+        Pantalla en tamaño normal y contraste estándar. El asistente responderá en texto y voz.
+      </div>
+    </section>
+
+    <section id="seccion-modalidad-guia" class="card-section" aria-labelledby="heading-modalidad">
+      <div class="section-header">
+        <h2 id="heading-modalidad">2. ¿Cómo desea hacer su compra hoy?</h2>
+        <p class="section-subtitle">Elija una de las dos opciones grandes para ver los pasos sencillos.</p>
+      </div>
+
+      <div class="am-mode-selector" role="group" aria-label="Elegir modalidad de compra">
+        <button type="button" id="am-mode-online-btn" class="am-mode-card is-selected" aria-pressed="true">
+          <span class="am-mode-title">Comprar por internet</span>
+          <span class="am-mode-desc">Elige sus productos aquí y se los llevan a su casa o los recoge listos en la puerta.</span>
+        </button>
+
+        <button type="button" id="am-mode-inperson-btn" class="am-mode-card" aria-pressed="false">
+          <span class="am-mode-title">Comprar en persona en el mercado</span>
+          <span class="am-mode-desc">Prepara su lista clara con el número de cada puesto para llevarla anotada o impresa.</span>
+        </button>
+      </div>
+
+      <div class="am-wizard-box" aria-labelledby="am-step-heading">
+        <div class="am-wizard-top">
+          <span id="am-step-badge" class="am-step-pill">Paso 1 de 3</span>
+          <button type="button" id="am-read-step-btn" class="btn btn-outline am-btn-large">Escuchar este paso</button>
+        </div>
+
+        <h3 id="am-step-heading" class="am-step-title">Paso 1: Elija los alimentos que necesita</h3>
+        <p id="am-step-instruction" class="am-step-desc">
+          Toque el botón grande "Agregar (+)" en los productos que quiera llevar. Puede sumar o quitar con calma.
+        </p>
+
+        <div id="am-step-panel-1" class="am-step-panel">
+          <div id="am-simple-catalog" class="am-product-grid" aria-live="polite"></div>
+        </div>
+
+        <div id="am-step-panel-2" class="am-step-panel" hidden>
+          <div id="am-step2-online">
+            <div class="am-form-stack">
+              <div class="form-group">
+                <label for="am-buyer-name">Su nombre y apellido</label>
+                <input type="text" id="am-buyer-name" class="am-input-large" placeholder="Ejemplo: Rosa Mendoza">
+              </div>
+
+              <div class="form-group">
+                <label for="am-buyer-phone">Número de teléfono o celular (para avisarle)</label>
+                <input type="tel" id="am-buyer-phone" class="am-input-large" placeholder="Ejemplo: 987 654 321">
+              </div>
+
+              <div class="form-group">
+                <label for="am-delivery-choice">¿Cómo prefiere recibir su compra?</label>
+                <select id="am-delivery-choice" class="am-select-large">
+                  <option value="Entrega en la puerta de mi casa">Que lo lleven a la puerta de mi casa</option>
+                  <option value="Recojo listo en la Puerta Principal del mercado">Recoger mi bolsa lista en la Puerta Principal</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="am-payment-choice">¿Cómo prefiere pagar?</label>
+                <select id="am-payment-choice" class="am-select-large">
+                  <option value="En efectivo al recibir mi compra">En efectivo cuando me entreguen la compra</option>
+                  <option value="Con tarjeta o billetera digital">Con tarjeta o billetera digital (Yape / Plin)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div id="am-step2-inperson" hidden>
+            <div class="am-inperson-guide">
+              <p class="am-large-note">
+                <strong>Ruta ordenada por puestos:</strong> Hemos agrupado su lista por número de puesto para que camine menos dentro del mercado.
+              </p>
+              <ul id="am-stall-route-list" class="am-route-list" aria-live="polite"></ul>
+            </div>
+          </div>
+        </div>
+
+        <div id="am-step-panel-3" class="am-step-panel" hidden>
+          <div class="am-final-step-box">
+            <p id="am-step3-summary-text" class="am-large-note">
+              Todo está listo. Revise su lista en la Sección 4 de abajo y pulse el botón grande de color naranja para confirmar.
+            </p>
+            <a href="#seccion-resumen-simple" class="btn btn-accent am-btn-xlarge">Ir al resumen y botón de confirmación</a>
+          </div>
+        </div>
+
+        <div id="am-step-live" class="feedback-bar am-status-text" role="status" aria-live="polite">
+          Está en el Paso 1 de 3 (Comprar por internet).
+        </div>
+
+        <div class="am-wizard-nav">
+          <button type="button" id="am-prev-step-btn" class="btn btn-outline am-btn-large" disabled>Paso anterior</button>
+          <button type="button" id="am-repeat-step-btn" class="btn btn-outline am-btn-large">Repetir el paso actual</button>
+          <button type="button" id="am-next-step-btn" class="btn btn-secondary am-btn-large">Siguiente paso</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="seccion-asistente-amigo" class="card-section" aria-labelledby="heading-amigo-ia">
+      <div class="section-header ai-header">
+        <div>
+          <span class="ai-label-badge">Sugerido por IA (Simulación)</span>
+          <h2 id="heading-amigo-ia">3. Asistente Amigo IA (Voz y Texto)</h2>
+          <p class="section-subtitle">Hable por micrófono, toque una pregunta lista o escriba su presupuesto. Yo le sugiero 2 platos sencillos y le digo qué botón pulsar.</p>
+        </div>
+        <div class="ai-header-controls">
+          <button type="button" id="am-ai-undo-btn" class="btn btn-outline am-btn-large" disabled>Deshacer último cambio</button>
+        </div>
+      </div>
+
+      <div class="am-voice-panel">
+        <div class="am-voice-actions">
+          <button type="button" id="am-mic-btn" class="btn btn-secondary am-btn-xlarge" aria-pressed="false">Hablar por micrófono</button>
+          <button type="button" id="am-speak-last-btn" class="btn btn-outline am-btn-large">Escuchar respuesta en voz alta</button>
+          <button type="button" id="am-pause-audio-btn" class="btn btn-outline am-btn-large" disabled>Pausar audio</button>
+          <button type="button" id="am-stop-audio-btn" class="btn btn-outline am-btn-large" disabled>Detener audio</button>
+        </div>
+
+        <div id="am-voice-status" class="feedback-bar am-status-text" role="status" aria-live="polite">
+          Listo para escucharle o leer su consulta. También puede usar los botones de preguntas rápidas de abajo.
+        </div>
+
+        <div class="am-quick-phrases" role="group" aria-labelledby="lbl-quick-phrases">
+          <span id="lbl-quick-phrases" class="am-control-label">Preguntas listas (toque una):</span>
+          <div class="am-btn-row">
+            <button type="button" class="btn btn-outline am-btn-large am-quick-ask" data-question="¿Qué puedo cocinar con S/ 20?">
+              ¿Qué puedo cocinar con S/ 20?
+            </button>
+            <button type="button" class="btn btn-outline am-btn-large am-quick-ask" data-question="Ayúdame a comprar paso a paso">
+              Ayúdame a comprar paso a paso
+            </button>
+            <button type="button" class="btn btn-outline am-btn-large am-quick-ask" data-question="Buscar verduras suaves">
+              Buscar verduras suaves
+            </button>
+          </div>
+        </div>
+
+        <form id="am-chat-form" class="am-chat-form">
+          <div class="form-group">
+            <label for="am-chat-input">O escriba aquí su presupuesto o pregunta:</label>
+            <input type="text" id="am-chat-input" class="am-input-large" placeholder="Ejemplo: Quiero cocinar con S/ 25 o sopa suave" autocomplete="off">
+          </div>
+          <div class="am-chat-submit-row">
+            <button type="submit" class="btn btn-secondary am-btn-large">Preguntar al asistente</button>
+            <button type="button" id="am-reask-btn" class="btn btn-outline am-btn-large">Volver a preguntar / Cambiar presupuesto</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="am-ai-response-box" class="am-ai-response-box" aria-live="polite">
+        <div class="am-ai-response-header">
+          <span class="ai-tag">Sugerido por IA (Simulación)</span>
+          <span id="am-ai-mode-badge" class="badge-regular">Modo: Texto y voz</span>
+        </div>
+        <p id="am-ai-message-text" class="am-ai-message">
+          Hola. Soy su Asistente Amigo. Si me dice cuánto dinero tiene para hoy (por ejemplo S/ 20), le muestro 2 platos fáciles y le ayudo a agregar los ingredientes a su lista.
+        </p>
+
+        <div id="am-ai-dishes-container" class="am-ai-dishes-grid"></div>
+      </div>
+    </section>
+
+    <section id="seccion-resumen-simple" class="card-section" aria-labelledby="heading-resumen-simple">
+      <div class="section-header">
+        <h2 id="heading-resumen-simple">4. Resumen de su compra</h2>
+        <p class="section-subtitle">Revise con tranquilidad lo que eligió y el monto total antes de confirmar.</p>
+      </div>
+
+      <div id="am-empty-list-msg" class="empty-cart-box am-large-note">
+        <p><strong>Todavía no ha agregado productos a su lista.</strong></p>
+        <p>Puede elegirlos en la Sección 2 o pedirle ideas al Asistente Amigo en la Sección 3.</p>
+      </div>
+
+      <ul id="am-summary-list" class="am-summary-list" aria-label="Productos en su lista de compra"></ul>
+
+      <div class="am-total-banner" aria-live="polite">
+        <span>Total estimado a pagar:</span>
+        <strong id="am-total-amount">S/ 0.00</strong>
+      </div>
+
+      <div id="am-confirm-error" class="error-banner am-large-note" role="alert" hidden></div>
+
+      <div class="am-confirm-actions">
+        <button type="button" id="am-main-confirm-btn" class="btn btn-accent am-btn-xlarge btn-block">Confirmar mi pedido ahora</button>
+        <button type="button" id="am-print-list-btn" class="btn btn-secondary am-btn-large btn-block">Imprimir o guardar mi lista</button>
+        <button type="button" id="am-clear-list-btn" class="btn btn-outline am-btn-large btn-block" disabled>Borrar toda la lista y empezar de nuevo</button>
+      </div>
+
+      <div id="am-receipt-box" class="receipt-card am-receipt-card" aria-live="polite" hidden>
+        <div id="am-receipt-badge" class="receipt-badge">PEDIDO CONFIRMADO (SIMULACIÓN)</div>
+        <h3 id="am-receipt-title">¡Listo! Su compra quedó registrada</h3>
+        <p id="am-receipt-meta" class="am-large-note"></p>
+        <ul id="am-receipt-items" class="am-route-list"></ul>
+        <div class="receipt-footer-total">
+          <span>Total estimado:</span>
+          <strong id="am-receipt-total">S/ 0.00</strong>
+        </div>
+        <div class="am-btn-row am-mt-1">
+          <button type="button" id="am-receipt-print-btn" class="btn btn-secondary am-btn-large">Imprimir comprobante / lista</button>
+          <button type="button" id="am-receipt-download-btn" class="btn btn-outline am-btn-large">Guardar en mi equipo (.txt)</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Mercado Cerca</strong> — Plataforma digital del mercado municipal (40+ años de tradición).</p>
+      <p class="footer-note">Diseño accesible WCAG 2.1 AA con soporte de texto grande, alto contraste y lectura por voz local.</p>
+    </div>
+  </footer>
+
+  <script src="js/global.js"></script>
+  <script src="js/segmento3.js"></script>
+</body>
+</html>
